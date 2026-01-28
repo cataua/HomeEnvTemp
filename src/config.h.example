@@ -1,0 +1,62 @@
+#pragma once
+
+// ========================================
+// CONFIGURAÇÕES DO HARDWARE
+// ========================================
+#define DHT_PIN D4
+#define DHTTYPE DHT11
+#define OLED_WIDTH 128
+#define OLED_HEIGHT 64
+#define SCL 12
+#define SDA 14
+#define OLED_RESET -1
+
+// ========================================
+// CREDENCIAIS WiFi (COPIE PARA config.h)
+// ========================================
+#define SSID "sua_rede_wifi"
+#define PASSWORD "sua_senha_wifi"
+
+// ========================================
+// CREDENCIAIS MQTT (COPIE PARA config.h)
+// ========================================
+#define MQTT_SERVER "seu_mqtt_server.com"
+#define MQTT_PORT 8883
+#define MQTT_USER "seu_usuario_mqtt"
+#define MQTT_PASSWORD "sua_senha_mqtt"
+
+// ========================================
+// TÓPICOS MQTT
+// ========================================
+#define HUMIDITY_TOPIC "home/env/humidity"
+#define TEMPERATURE_TOPIC "home/env/temperature"
+
+// ========================================
+// CONFIGURAÇÕES DA IMPRESSORA
+// ========================================
+#define PRINTER_IP "192.168.1.100"
+#define PRINTER_PORT 9100
+
+// ========================================
+// CONSTANTES DE TEMPO
+// ========================================
+const long interval = 300000; // Interval between readings (5 minutes)
+unsigned long previousMillis = 0; // Store last time sensor was read
+
+// ========================================
+// CONSTANTES DE DISPLAY
+// ========================================
+const int screenPad = 2;
+const int screenHalfWidth = (OLED_WIDTH / 2) - screenPad;
+
+// ========================================
+// BUFFERS
+// ========================================
+char humidityStr[8];
+char temperatureStr[8];
+
+// ========================================
+// FLAGS
+// ========================================
+bool printed = false;
+bool started = false;
