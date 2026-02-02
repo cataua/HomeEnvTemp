@@ -13,7 +13,7 @@ void sensor_init() {
 
 float sensor_read_temperature() {
   float temp = dht.readTemperature();
-  
+    Serial.println(temp);
   if (isnan(temp)) {
     Serial.println("Failed to read temperature from DHT sensor!");
     return 0.0;
@@ -24,7 +24,7 @@ float sensor_read_temperature() {
 
 float sensor_read_humidity() {
   float humidity = dht.readHumidity();
-  
+  Serial.println(humidity);
   if (isnan(humidity)) {
     Serial.println("Failed to read humidity from DHT sensor!");
     return 0.0;

@@ -12,8 +12,8 @@ void setup() {
   Serial.begin(9600);
   
   // Inicializar módulos na ordem correta
-  display_init();
-  display_show_logo();
+  // display_init();
+  // display_show_logo();
   delay(2000);
   
   wifi_init();
@@ -38,7 +38,7 @@ void loop() {
     mqtt_publish_sensor(temperature, humidity);
     
     // Atualizar display
-    display_show_data(temperature, humidity);
+    // display_show_data(temperature, humidity);
     
     // Descomente para imprimir na impressora
     // if (printer_is_available()) {
